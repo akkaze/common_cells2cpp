@@ -33,5 +33,6 @@
 
 ## 版本锚点
 
-模型对应的 common_cells 版本固定为 `v2.0.0-beta.3`
-（commit `63b7c50`，与 iDMA v0.7.4 的 Bender.yml 声明一致）。
+黄金 RTL 以 submodule 形式包含在本仓 `common_cells/`，
+固定为 `v2.0.0-beta.3`（commit `63b7c50`，与 iDMA v0.7.4 的 Bender.yml 声明一致）。
+模型的 RTL 对应路径即 `common_cells/src/<module>.sv`。
