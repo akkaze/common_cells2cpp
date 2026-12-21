@@ -11,7 +11,7 @@
 - 延迟契约：`compute()` 返回值 = 该模块的常数延迟承诺（事务视角）
 - 存储类模块（FIFO/register）为恒等映射：`dout = din`
 - 数据宽度模板化：`cc_data<W>` 对应 RTL 的 `data_t` 参数化（W ≤ 64，位模式语义）
-- 验证方式：idma2cpp 仓库以 Verilator 黄金 RTL 做 Driver/Monitor/Scoreboard 对拍
+- 验证方式：本仓 `verif/` 以 Verilator 黄金 RTL 做 Driver/Monitor/Scoreboard 对拍
 
 ## 模块与延迟契约
 
@@ -24,11 +24,14 @@
 | `cc_spill_register_cpp.h` | `cc_spill_register` | spill register（恒等） | 1 |
 | `cc_stream_fifo_optimal_wrap_cpp.h` | `cc_stream_fifo_optimal_wrap` | 深度选型 FIFO（恒等） | 1 |
 | `cc_fall_through_register_cpp.h` | `cc_fall_through_register` | 直通寄存（恒等） | 0 |
+| `cc_counter_cpp.h` | `cc_counter` | 增减计数、load/clear 与溢出 | 1 |
+| `cc_stream_arbiter_cpp.h` | `cc_stream_arbiter` | RR 树仲裁、FairArb 与 LockIn | 0 |
+| `cc_stream_demux_cpp.h` | `cc_stream_demux` | stream valid/ready 解复用 | 0 |
 | `cc_data.h` | — | `data_t` 对齐的位模式类型 | — |
 
 ## 待扩展（iDMA 后续模块依赖）
 
-`cc_popcount`、`cc_addr_decode`、`cc_stream_mux/demux/fork/arbiter`、`cc_counter`
+`cc_popcount`、`cc_addr_decode`、`cc_stream_mux/fork`
 （desc64 / inst64 / midend 改造时按同一约定补充）。
 
 ## 版本锚点
